@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise AI Solutions & RAG Agent | Forward Deployed Engineering</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation -->
+        <header class="topbar">
+            <div class="brand">
+                <div class="logo-badge">FDE</div>
+                <div class="brand-text">
+                    <h1>Enterprise AI Solutions Agent</h1>
+                    <span class="badge-fde">Forward Deployed Engineering • RAG + Tool Calling</span>
+                </div>
+            </div>
+            <div class="system-status">
+                <span class="status-indicator live"></span>
+                <span id="status-text">FastAPI & RAG System Active</span>
+            </div>
+        </header>
+
+        <!-- Main 3-Column Layout -->
+        <div class="workspace-grid">
+            <!-- Left Sidebar: Enterprise Data & Knowledge Base -->
+            <aside class="sidebar-panel">
+                <div class="panel-header">
+                    <h2>Enterprise Context</h2>
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" data-tab="orders">Orders (SQL)</button>
+                        <button class="tab-btn" data-tab="kb">SOPs (RAG)</button>
+                        <button class="tab-btn" data-tab="tickets">Tickets</button>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-orders">
+                    <div class="panel-subhead">Live SQLite Database (`orders` table)</div>
+                    <div id="orders-list" class="data-cards">
+                        <!-- Loaded dynamically -->
+                        <div class="loading-state">Loading database records...</div>
+                    </div>
+                </div>
+
+                <div class="tab-content hidden" id="tab-kb">
+                    <div class="panel-subhead">Indexed SOPs & Knowledge Documents</div>
+                    <div id="kb-list" class="data-cards">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <div class="tab-content hidden" id="tab-tickets">
+                    <div class="panel-subhead">Escalated Support Tickets</div>
+                    <div id="tickets-list" class="data-cards">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Center Panel: AI Conversation Console -->
+            <main class="chat-panel">
+                <div class="chat-header">
+                    <div>
+                        <h2>Operational Query Console</h2>
+                        <p class="subtitle">Ask questions about policies, check order logistics, or trigger support actions.</p>
+                    </div>
+                </div>
+
+                <div class="quick-prompts">
+                    <button class="pill-btn" onclick="sendQuickPrompt('Can I return order ORD-98214? Also how long do refunds take?')">
+                        🔄 Check Return for ORD-98214
+                    </button>
+                    <button class="pill-btn" onclick="sendQuickPrompt('Where is order ORD-98215 and which courier is carrying it?')">
+                        🚚 Track ORD-98215 Logistics
+                    </button>
+                    <button class="pill-btn" onclick="sendQuickPrompt('What is the warranty coverage for the LuminaBook Laptop?')">
+                        🛡️ LuminaBook Laptop Warranty
+                    </button>
+                    <button class="pill-btn" onclick="sendQuickPrompt('My smartwatch ORD-98216 stopped working. Please escalate and raise a ticket.')">
+                        🎫 Escalate & Raise Support Ticket
+                    </button>
+                </div>
+
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message assistant">
+                        <div class="msg-avatar">🤖</div>
+                        <div class="msg-body">
+                            <p><strong>Enterprise Solutions Agent Initialized.</strong></p>
+                            <p>I have direct access to your SQLite ERP database (orders, tracking, inventory) and our operational RAG knowledge base (return guidelines, shipping SLAs, warranty coverage).</p>
+                            <p>Try clicking any of the quick action buttons above or type an order question below.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-bar">
+                    <form id="chat-form">
+                        <input type="text" id="user-input" placeholder="Ask about order tracking, return policies, or escalate an issue..." autocomplete="off">
+                        <button type="submit" id="send-btn">
+                            <span>Execute</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </main>
+
+            <!-- Right Panel: Agent Execution Trace & Citations -->
+            <aside class="trace-panel">
+                <div class="panel-header">
+                    <h2>Agent Execution Inspector</h2>
+                    <span class="sub-badge">Live Reasoning Trace</span>
+                </div>
+
+                <div class="trace-scroll">
+                    <div class="trace-section">
+                        <h3>🛠️ Tool Call & Action Traces</h3>
+                        <div id="tool-traces" class="trace-list">
+                            <div class="empty-trace">No tools invoked yet. Submit a query to inspect live tool execution traces.</div>
+                        </div>
+                    </div>
+
+                    <div class="trace-section">
+                        <h3>📚 RAG Citations & Grounding</h3>
+                        <div id="rag-citations" class="citation-list">
+                            <div class="empty-trace">Document citations will appear here after semantic retrieval.</div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
